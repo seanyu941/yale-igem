@@ -935,6 +935,36 @@
     font-style: italic; padding-top: 2px;
   }
 
+  /* ── OFFICIAL LOGO ── */
+  .nav-logo-img {
+    display: block;
+    height: 40px; width: auto;
+  }
+  /* the mark carries dark navy and black, so on the blue footer it sits
+     on a white chip rather than directly on the background */
+  .connect-logo-chip {
+    display: inline-flex;
+    background: var(--white);
+    padding: 10px 14px;
+    border-radius: 4px;
+  }
+  .connect-logo-img {
+    display: block;
+    height: 42px; width: auto;
+  }
+
+  /* ── STATUS NOTICE ── */
+  .status-notice {
+    display: inline-block;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 500; color: var(--white);
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 3px;
+    padding: 8px 16px;
+    margin-bottom: 22px;
+  }
+
   /* ── EDUCATION & OUTREACH ── */
   .outreach-figure { margin: 0 0 64px; }
   .outreach-figure img {
@@ -1103,4 +1133,5 @@
     .outreach-figure img { max-height: 320px; }
     .outreach-stats { margin-top: 48px; }
     .nav-links { gap: 24px; }
+    .nav-logo-img { height: 32px; }
   }
