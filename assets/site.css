@@ -935,8 +935,95 @@
     font-style: italic; padding-top: 2px;
   }
 
+  /* ── EDUCATION & OUTREACH ── */
+  .outreach-figure { margin: 0 0 64px; }
+  .outreach-figure img {
+    display: block; width: 100%;
+    max-height: 560px; object-fit: cover;
+    object-position: center 42%;
+    border-radius: 3px;
+    background: var(--warm-gray);
+  }
+  .outreach-figure figcaption {
+    font-size: 13px; color: var(--text-light);
+    font-weight: 300; margin-top: 10px;
+  }
+  .outreach-cols {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .outreach-cols .section-title { font-size: clamp(24px, 2.6vw, 34px); }
+  .outreach-prose {
+    max-width: 680px;
+  }
+  .outreach-prose p {
+    font-size: 15px; line-height: 1.8;
+    color: var(--text-mid); font-weight: 300;
+    margin-bottom: 18px;
+  }
+  .outreach-prose p:last-child { margin-bottom: 0; }
+  .outreach-prose a {
+    color: var(--yale-blue);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0,53,107,0.3);
+    transition: border-color .2s;
+  }
+  .outreach-prose a:hover { border-bottom-color: var(--yale-blue); }
+
+  .outreach-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    margin-top: 64px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .outreach-stat {
+    background: var(--off-white);
+    padding: 24px 24px 26px;
+  }
+  .outreach-stat-label {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--yale-blue-mid); font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .outreach-stat p {
+    font-size: 14px; line-height: 1.65;
+    color: var(--text-mid); font-weight: 300;
+  }
+
+  .hp-band { background: var(--white); }
+  .hp-band .outreach-stat { background: var(--white); }
+
+  #outreach-cta { background: var(--yale-blue); }
+  .outreach-cta-inner { max-width: 640px; }
+  #outreach-cta .donate-headline { color: var(--white); }
+  #outreach-cta .donate-text { color: rgba(255,255,255,0.72); }
+  #outreach-cta .btn-line {
+    color: var(--white);
+    border-color: rgba(255,255,255,0.35);
+  }
+  #outreach-cta .btn-line:hover {
+    background: var(--white); color: var(--yale-blue);
+    border-color: var(--white);
+  }
+  #outreach-cta .btn-line.solid {
+    background: var(--white); color: var(--yale-blue);
+    border-color: var(--white);
+  }
+  #outreach-cta .btn-line.solid:hover {
+    background: rgba(255,255,255,0.85);
+    border-color: rgba(255,255,255,0.85);
+  }
+
   @media (max-width: 1024px) {
     .page-head { padding: calc(var(--nav-h) + 48px) 24px 40px; }
+    .outreach-cols { grid-template-columns: 1fr; gap: 24px; }
+    .outreach-figure { margin-bottom: 48px; }
     .teaser { grid-template-columns: 1fr; gap: 32px; }
     .teaser.reverse .teaser-media { order: 0; }
     .timeline::before { left: 5px; }
@@ -952,4 +1039,7 @@
     .tl-body { padding: 20px 20px 22px; }
     .tl-photo { aspect-ratio: 16/9; }
     .tl-entry { padding-bottom: 40px; }
+    .outreach-figure img { max-height: 320px; }
+    .outreach-stats { margin-top: 48px; }
+    .nav-links { gap: 24px; }
   }
