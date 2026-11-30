@@ -701,7 +701,27 @@
   .connect-email:hover { color: var(--white); }
 
   /* ── HAMBURGER ── */
-  .hamburger { display: none; }
+  .hamburger {
+    display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 5px;
+    width: 44px; height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    background: none; border: none; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px; height: 2px;
+    background: var(--yale-blue);
+    border-radius: 2px;
+    transition: transform .25s ease, opacity .18s ease;
+  }
+  .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .hamburger:focus-visible { outline: 2px solid var(--yale-blue-mid); outline-offset: 2px; }
 
   /* ── ANIMATIONS ── */
   .fade-up {
@@ -724,9 +744,43 @@
     .project-links { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; }
   }
 
-  @media (max-width: 640px) {
+  /* the nav carries six items, so it collapses before phone width */
+  @media (max-width: 860px) {
+    .hamburger { display: flex; }
     .nav-links { display: none; }
-    .hamburger { display: block; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      /* absolute against the fixed nav: nav's backdrop-filter would make it
+         the containing block for a fixed child anyway, so be explicit */
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      max-height: calc(100vh - var(--nav-h));
+      overflow-y: auto;
+      padding: 4px 24px 18px;
+      background: var(--off-white);
+      border-bottom: 1px solid var(--rule);
+      box-shadow: 0 14px 30px rgba(0,53,107,0.10);
+    }
+    .nav-links.open li + li { border-top: 1px solid var(--rule); }
+    .nav-links.open a {
+      display: block;
+      padding: 15px 2px;
+      font-size: 13px;
+    }
+    .nav-links.open a.current { color: var(--yale-blue); font-weight: 500; }
+    .nav-links.open a.current::after { display: none; }
+    .nav-links.open .nav-apply {
+      margin-top: 14px;
+      padding: 14px 20px;
+      text-align: center;
+    }
+    .nav-links.open li:last-child { border-top: none; }
+  }
+
+  @media (max-width: 640px) {
     section { padding: 56px 20px; }
     #about { padding: calc(var(--nav-h) + 40px) 20px 60px; }
     .hero-stats { flex-wrap: wrap; gap: 28px; }
