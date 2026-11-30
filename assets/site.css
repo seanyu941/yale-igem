@@ -996,6 +996,67 @@
     color: var(--text-mid); font-weight: 300;
   }
 
+  /* ── BUDGET TABLE ── */
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .budget-table caption {
+    text-align: left;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-light); font-weight: 500;
+    padding-bottom: 14px;
+  }
+  .budget-table th {
+    text-align: left;
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--yale-blue-mid); font-weight: 500;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--yale-blue-mid);
+  }
+  .budget-table th:last-child,
+  .budget-table td:last-child { text-align: right; white-space: nowrap; }
+  .budget-table td {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--text-mid); font-weight: 300;
+    line-height: 1.5;
+  }
+  .budget-table tfoot td {
+    font-weight: 500;
+    color: var(--yale-blue);
+    border-bottom: none;
+    border-top: 2px solid var(--yale-blue);
+    font-size: 15px;
+  }
+
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 26px;
+    border-top: 1px solid var(--rule);
+  }
+  .contact-card p {
+    font-size: 14px; line-height: 1.7;
+    color: var(--text-mid); font-weight: 300;
+  }
+  .contact-card a {
+    color: var(--yale-blue);
+    border-bottom: 1px solid rgba(0,53,107,0.3);
+    text-decoration: none;
+  }
+  .sponsor-list {
+    margin-top: 36px; padding-top: 26px;
+    border-top: 1px solid var(--rule);
+  }
+  .sponsor-list p {
+    font-size: 13px; line-height: 2;
+    color: var(--text-light); font-weight: 300;
+  }
+
   .hp-band { background: var(--white); }
   .hp-band .outreach-stat { background: var(--white); }
 
