@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yale iGEM — International Genetically Engineered Machine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --yale-blue: #00356b;
+    --yale-blue-mid: #286dc0;
+    --yale-blue-light: #63aaff;
+    --white: #ffffff;
+    --off-white: #f8f7f4;
+    --warm-gray: #e8e4dc;
+    --text-dark: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --text-light: #7a7a7a;
+    --rule: rgba(0,53,107,0.12);
+    --nav-h: 72px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    background: rgba(248,247,244,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--rule);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(0,53,107,0.07); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 36px; height: 36px;
+    background: var(--yale-blue);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-mark span {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--white); letter-spacing: -0.5px;
+  }
+  .nav-wordmark {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px; font-weight: 500;
+    color: var(--yale-blue);
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    color: var(--text-mid);
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--yale-blue); }
+  .nav-links .nav-apply {
+    background: var(--yale-blue);
+    color: var(--white) !important;
+    padding: 9px 20px; border-radius: 3px;
+    transition: background .2s !important;
+  }
+  .nav-links .nav-apply:hover { background: var(--yale-blue-mid) !important; }
+
+  /* ── HERO ── */
+  #about {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: calc(var(--nav-h) + 80px) 48px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-img {
+    position: absolute; inset: 0;
+    background-image: url('./igem-jamboree.png');
+    background-size: cover;
+    background-position: center 30%;
+    filter: brightness(0.55) saturate(0.8);
+    z-index: 0;
+  }
+
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 680px;
+    animation: heroFadeIn 0.9s ease both;
+  }
+
+  .hero-glass {
+    background: rgba(0, 53, 107, 0.82);
+    padding: 48px 52px 44px;
+    margin-bottom: 0;
+  }
+
+  .hero-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6); font-weight: 500;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-label::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: rgba(255,255,255,0.4);
+  }
+
+  .hero-title {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 400; line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-divider {
+    width: 40px; height: 1px;
+    background: rgba(255,255,255,0.3);
+    margin-bottom: 24px;
+  }
+
+  .hero-intro {
+    font-size: 15px; line-height: 1.75;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    margin-bottom: 0;
+  }
+
+  .hero-stats {
+    display: flex; gap: 0;
+    margin-top: 16px;
+    background: rgba(0, 53, 107, 0.72);
+    overflow: hidden;
+    animation: heroFadeIn 0.9s ease 0.25s both;
+    max-width: 480px;
+  }
+  .stat-item {
+    display: flex; flex-direction: column; gap: 3px;
+    padding: 14px 20px;
+    flex: 1;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'EB Garamond', serif;
+    font-size: 24px; font-weight: 500;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45); font-weight: 400;
+  }
+
+  @media (max-width: 800px) {
+    .hero-glass { padding: 32px 28px; }
+    .hero-stats { flex-wrap: wrap; }
+    .stat-item { min-width: 50%; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 48px; }
+  section + section { border-top: 1px solid var(--rule); }
+
+  .section-header {
+    margin-bottom: 52px;
+  }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--yale-blue-mid); font-weight: 500;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 24px; height: 1px; background: var(--yale-blue-mid);
+  }
+  .section-title {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 400; line-height: 1.1;
+    color: var(--yale-blue);
+    margin-bottom: 14px;
+  }
+  .section-desc {
+    font-size: 15px; line-height: 1.7;
+    color: var(--text-light); font-weight: 300;
+    max-width: 560px;
+  }
+
+  .team-photo-full {
+    margin-bottom: 56px;
+  }
+  .team-photo-caption {
+    font-size: 13px; color: var(--text-light);
+    font-weight: 300; margin-top: 10px;
+    font-style: normal; letter-spacing: 0.01em;
+  }
+
+  .team-section-label {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--yale-blue-mid); font-weight: 500;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ── MEET THE TEAM ── */
+  #team { background: var(--white); }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 40px 32px;
+  }
+  .team-card { display: flex; flex-direction: column; }
+  .team-photo {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--warm-gray);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .team-photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'EB Garamond', serif;
+    font-size: 36px; color: var(--yale-blue);
+    opacity: 0.25;
+    background: linear-gradient(160deg, #e8e4dc 0%, #d8d4cc 100%);
+  }
+  .team-name {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px; font-weight: 500;
+    color: var(--yale-blue);
+    margin-bottom: 2px;
+  }
+  .team-role {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--yale-blue-mid); font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .team-bio {
+    font-size: 13px; line-height: 1.65;
+    color: var(--text-light); font-weight: 300;
+  }
+
+  /* ── PAST PROJECTS ── */
+  #projects {}
+
+  .projects-list { display: flex; flex-direction: column; }
+  .project-row {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: start; gap: 32px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--rule);
+    transition: background .2s;
+  }
+  .project-row:first-child { border-top: 1px solid var(--rule); }
+  .project-year {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px; font-weight: 400;
+    color: var(--yale-blue); opacity: 0.35;
+    line-height: 1;
+    padding-top: 4px;
+  }
+  .project-info {}
+  .project-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 22px; font-weight: 500;
+    color: var(--yale-blue);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .project-desc {
+    font-size: 14px; line-height: 1.7;
+    color: var(--text-light); font-weight: 300;
+    max-width: 600px;
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 12px;
+  }
+  .tag {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--yale-blue-mid); font-weight: 500;
+    border: 1px solid rgba(0,53,107,0.2);
+    padding: 3px 10px; border-radius: 2px;
+  }
+  .project-link {
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--yale-blue); font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 10px 20px;
+    border: 1px solid rgba(0,53,107,0.3);
+    border-radius: 3px;
+    transition: all .2s;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+  .project-link:hover {
+    background: var(--yale-blue); color: var(--white);
+    border-color: var(--yale-blue);
+  }
+
+  /* ── APPLY ── */
+  #apply { background: var(--yale-blue); }
+  #apply .section-label { color: rgba(255,255,255,0.5); }
+  #apply .section-label::before { background: rgba(255,255,255,0.5); }
+  #apply .section-title { color: var(--white); }
+  #apply .section-desc { color: rgba(255,255,255,0.55); }
+  #apply .section-header { margin-bottom: 48px; }
+
+  .apply-outer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: stretch;
+  }
+  .apply-left {
+    display: flex;
+    flex-direction: column;
+  }
+  .apply-left .section-header {
+    margin-bottom: 52px;
+  }
+  .apply-copy {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .apply-photo-wrap {
+    display: flex;
+    align-items: stretch;
+  }
+  .apply-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    object-position: top;
+  }
+  .apply-copy {}
+  .apply-tagline {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 400; line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .apply-text {
+    font-size: 15px; line-height: 1.75;
+    color: rgba(255,255,255,0.65); font-weight: 300;
+    margin-bottom: 36px;
+  }
+  .apply-tracks {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-bottom: 40px;
+  }
+  .track-item {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 14px; color: rgba(255,255,255,0.75);
+  }
+  .track-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--yale-blue-light); flex-shrink: 0;
+  }
+  .apply-faq {
+    display: inline-block;
+    font-size: 13px; color: rgba(255,255,255,0.6);
+    text-decoration: none; font-weight: 300;
+    margin-bottom: 16px;
+    transition: color .2s;
+  }
+  .apply-faq:hover { color: var(--white); }
+
+  .btn-apply {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--white); color: var(--yale-blue);
+    padding: 16px 32px; border-radius: 3px;
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 500; text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-apply:hover {
+    background: var(--yale-blue-light); color: var(--yale-blue);
+  }
+  .btn-arrow { font-size: 16px; transition: transform .2s; }
+  .btn-apply:hover .btn-arrow { transform: translateX(4px); }
+
+  .apply-form-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 40px;
+  }
+  .form-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 22px; color: var(--white);
+    margin-bottom: 28px;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45); font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 3px;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--white);
+    outline: none;
+    transition: border-color .2s;
+    appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: rgba(255,255,255,0.45); }
+  .form-group select option { background: var(--yale-blue); color: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%; padding: 14px;
+    background: var(--white); color: var(--yale-blue);
+    border: none; border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 500; cursor: pointer;
+    transition: all .2s; margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--yale-blue-light); }
+
+  /* ── NEWS & PHOTOS ── */
+  #news { background: var(--white); }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2px;
+    border-radius: 4px; overflow: hidden;
+  }
+  .news-card {
+    position: relative;
+    background: var(--warm-gray);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .news-card.featured { grid-row: span 2; }
+  .news-card-img {
+    width: 100%; height: 100%; min-height: 240px;
+    object-fit: cover;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .news-card-placeholder {
+    width: 100%; height: 100%; min-height: 240px;
+    background: linear-gradient(135deg, #c8d8e8 0%, #a8c0d8 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'EB Garamond', serif;
+    font-size: 14px; color: var(--yale-blue); opacity: 0.6;
+  }
+  .news-card.featured .news-card-placeholder { min-height: 480px; }
+  .news-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,53,107,0.85));
+    padding: 24px 20px 20px;
+  }
+  .news-date {
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6); margin-bottom: 6px;
+  }
+  .news-headline {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px; color: var(--white); line-height: 1.3;
+  }
+  .news-card.featured .news-headline { font-size: 24px; }
+
+  .news-more {
+    margin-top: 32px;
+    display: flex; justify-content: flex-end;
+  }
+  .link-underline {
+    font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--yale-blue); font-weight: 500;
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--yale-blue);
+    transition: color .2s, border-color .2s;
+  }
+  .link-underline:hover { color: var(--yale-blue-mid); border-color: var(--yale-blue-mid); }
+
+  /* ── DONATE ── */
+  #donate {}
+
+  .donate-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .donate-copy {}
+  .donate-headline {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400; color: var(--yale-blue);
+    line-height: 1.12; margin-bottom: 24px;
+  }
+  .donate-text {
+    font-size: 16px; line-height: 1.75;
+    color: var(--text-mid); font-weight: 300;
+    margin-bottom: 36px;
+  }
+  .btn-donate {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--yale-blue); color: var(--white);
+    padding: 16px 32px; border-radius: 3px;
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 500; text-decoration: none;
+    transition: background .2s;
+  }
+  .btn-donate:hover { background: var(--yale-blue-mid); }
+  .donate-impact {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; border-radius: 4px; overflow: hidden;
+  }
+  .impact-cell {
+    background: var(--warm-gray);
+    padding: 36px 28px;
+  }
+  .impact-cell:nth-child(2) { background: var(--yale-blue); }
+  .impact-cell:nth-child(2) .impact-label { color: rgba(255,255,255,0.55); }
+  .impact-cell:nth-child(2) .impact-text { color: rgba(255,255,255,0.85); }
+  .impact-cell:nth-child(2) .impact-num { color: var(--white); }
+  .impact-num {
+    font-family: 'EB Garamond', serif;
+    font-size: 44px; font-weight: 400;
+    color: var(--yale-blue); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .impact-label {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-light); margin-bottom: 10px;
+  }
+  .impact-text {
+    font-size: 13px; line-height: 1.65;
+    color: var(--text-mid); font-weight: 300;
+  }
+
+  /* ── FOOTER / CONNECT ── */
+  #connect {
+    background: var(--yale-blue);
+    padding: 80px 48px;
+  }
+
+  .connect-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 64px;
+  }
+  .connect-brand {}
+  .connect-logo {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .connect-logo-mark {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .connect-logo-mark span {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px; font-weight: 600; color: var(--white);
+  }
+  .connect-wordmark {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px; color: var(--white);
+  }
+  .connect-tagline {
+    font-size: 13px; line-height: 1.7;
+    color: rgba(255,255,255,0.45); font-weight: 300;
+    max-width: 260px;
+  }
+  .connect-col-title {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .connect-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .connect-links a {
+    font-size: 14px; color: rgba(255,255,255,0.7);
+    text-decoration: none; font-weight: 300;
+    transition: color .2s;
+  }
+  .connect-links a:hover { color: var(--white); }
+  .connect-links .social-link {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .social-icon {
+    width: 18px; height: 18px;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.6;
+  }
+
+  .connect-bottom {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .connect-copy {
+    font-size: 12px; color: rgba(255,255,255,0.3);
+  }
+  .connect-disclaimer {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    font-size: 11px; line-height: 1.7;
+    color: rgba(255,255,255,0.25);
+    font-weight: 300;
+    max-width: 860px;
+  }
+    font-size: 14px; color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .connect-email:hover { color: var(--white); }
+
+  /* ── HAMBURGER ── */
+  .hamburger { display: none; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1024px) {
+    nav { padding: 0 24px; }
+    section { padding: 72px 24px; }
+    #about { padding: calc(var(--nav-h) + 60px) 24px 80px; }
+    #connect { padding: 64px 24px; }
+    .apply-outer { grid-template-columns: 1fr; gap: 36px; }
+    .donate-inner { grid-template-columns: 1fr; gap: 48px; }
+    .connect-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+    .news-grid { grid-template-columns: 1fr 1fr; }
+    .news-card.featured { grid-column: span 2; }
+    .project-row { grid-template-columns: 60px 1fr; }
+    .project-link { grid-column: 2; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    section { padding: 56px 20px; }
+    #about { padding: calc(var(--nav-h) + 40px) 20px 60px; }
+    .hero-stats { flex-wrap: wrap; gap: 28px; }
+    .news-grid { grid-template-columns: 1fr; }
+    .news-card.featured { grid-column: span 1; }
+    .donate-impact { grid-template-columns: 1fr; }
+    .connect-grid { grid-template-columns: 1fr; gap: 36px; }
+    .team-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 20px; }
+    .project-row { grid-template-columns: 1fr; gap: 12px; }
+    .project-year { font-size: 20px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#about" class="nav-logo">
+    <div class="nav-logo-mark"><span>Y</span></div>
+    <span class="nav-wordmark">Yale iGEM</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#donate">Donate</a></li>
+    <li><a href="#apply" class="nav-apply">Apply</a></li>
+  </ul>
+</nav>
+
+<!-- HERO / ABOUT -->
+<section id="about">
+  <div class="hero-bg-img"></div>
+  <div class="hero-content">
+    <div class="hero-glass">
+      <div class="hero-label">Yale University · New Haven, CT</div>
+      <h1 class="hero-title">Yale iGEM</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-intro">
+        The Yale International Genetically Engineered Machine Team is an undergraduate-run research organization that designs and conducts projects in synthetic biology. We seek to conduct cutting-edge, publication-quality research that is motivated by real-world problems. We also explore the impact of our research and of synthetic biology as a field through community engagement.
+      </p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">X</span>
+        <span class="stat-label">Years Active</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">12</span>
+        <span class="stat-label">Team Members</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">Y</span>
+        <span class="stat-label">iGEM Projects</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">Z</span>
+        <span class="stat-label">Medal Awards</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-header fade-up">
+    <div class="section-label">Our People</div>
+    <h2 class="section-title">Meet the Team</h2>
+    <p class="section-desc">Undergraduates from across Yale's schools and departments, united by a curiosity for synthetic biology.</p>
+  </div>
+
+  <div class="team-photo-full fade-up">
+    <img src="./igem-team-photo.jpg" alt="Yale iGEM team photo" style="width:100%; display:block; border-radius:3px;">
+    <p class="team-photo-caption">Our new members for the 2026–2027 project!</p>
+  </div>
+
+  <div class="team-section-label fade-up">Leadership</div>
+  <div class="team-grid" style="margin-bottom: 64px;">
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Reagan Labert</div>
+      <div class="team-role">President</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Yiannis Scotiniadis</div>
+      <div class="team-role">Wet Lab Lead</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Audrey Tsai</div>
+      <div class="team-role">Dry Lab Lead</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Lofty-John Anyanwu</div>
+      <div class="team-role">Treasurer</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Nicole Nguyen</div>
+      <div class="team-role">Integrated Human Practices Lead</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+  </div>
+
+  <div class="team-section-label fade-up">Wet Lab</div>
+  <div class="team-grid" style="margin-bottom: 64px;">
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Alexandre Campant</div>
+      <div class="team-role">Wet Lab Member</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo"><img src="./campbell.jpeg" alt="Campbell Cartes" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div>
+      <div class="team-name">Campbell Cartes</div>
+      <div class="team-role">Wet Lab Member</div>
+      <p class="team-bio">Campbell grew up in over a dozen cities across four continents, where a passion for problem-solving led her to pursue mechanical engineering as a means for bringing medical innovation to underserved communities. She's interested in bridging technology and medicine, and is channeling her background in robotics into synthetic biology research.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Tyler Wu</div>
+      <div class="team-role">Wet Lab Member</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Ruomei Yu</div>
+      <div class="team-role">Wet Lab Member</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+  </div>
+
+  <div class="team-section-label fade-up">Dry Lab</div>
+  <div class="team-grid" style="margin-bottom: 64px;">
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Shriya Jaddu</div>
+      <div class="team-role">Dry Lab Member</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Skyler Qu</div>
+      <div class="team-role">Dry Lab Member</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo"><img src="./sean.jpg" alt="Sean Yu" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div>
+      <div class="team-name">Sean Yu</div>
+      <div class="team-role">Dry Lab Member</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+  </div>
+
+  <div class="team-section-label fade-up">Mentors</div>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Farren Isaacs</div>
+      <div class="team-role">Faculty Mentor</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo"><div class="team-photo-placeholder">◯</div></div>
+      <div class="team-name">Faculty Mentor</div>
+      <div class="team-role">Mentor</div>
+      <p class="team-bio">Placeholder — replace with headshot and bio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAST PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-up">
+    <div class="section-label">Research</div>
+    <h2 class="section-title">Past Projects</h2>
+    <p class="section-desc">Each year, we tackle a new challenge at the frontier of synthetic biology, competing at the iGEM Jamboree in Paris.</p>
+  </div>
+
+  <div class="projects-list">
+    <div class="project-row fade-up">
+      <div class="project-year">2025</div>
+      <div class="project-info">
+        <div class="project-title">Project Name 2025</div>
+        <p class="project-desc">Yale iGEM's most recent project, presented at the iGEM Grand Jamboree in Paris in October 2025. Visit the wiki for full details on our research, methodology, and results.</p>
+        <div class="project-tags"><span class="tag">Gold Medal</span></div>
+      </div>
+      <a href="https://2025.igem.wiki/yale/" target="_blank" class="project-link">View Project →</a>
+    </div>
+    <div class="project-row fade-up">
+      <div class="project-year">2023</div>
+      <div class="project-info">
+        <div class="project-title">Equol Biosynthesis for Menopause Treatment</div>
+        <p class="project-desc">We engineered bacteria to convert daidzein, a soy-derived compound, into equol — a natural estrogen-mimicking molecule — to develop a safer, more accessible alternative to hormone replacement therapy for menopause.</p>
+        <div class="project-tags"><span class="tag">Metabolic Engineering</span><span class="tag">E. coli</span><span class="tag">Women's Health</span></div>
+      </div>
+      <a href="https://2023.igem.wiki/yale/" target="_blank" class="project-link">View Project →</a>
+    </div>
+    <div class="project-row fade-up">
+      <div class="project-year">2022</div>
+      <div class="project-info">
+        <div class="project-title">(S)-Equol Biosynthesis via CAD-SGE Platform</div>
+        <p class="project-desc">We developed a novel cross-kingdom gene expression platform (CAD-SGE) to optimize the four-gene (S)-equol biosynthetic pathway across multiple host organisms, including <em>E. coli</em> Nissle and <em>L. casei</em>, for potential probiotic and industrial bioproduction applications targeting menopause treatment.</p>
+        <div class="project-tags"><span class="tag">Synthetic Biology</span><span class="tag">Probiotics</span><span class="tag">Women's Health</span><span class="tag">Bioproduction</span></div>
+      </div>
+      <a href="https://2022.igem.wiki/yale/" target="_blank" class="project-link">View Project →</a>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section id="apply">
+  <div class="apply-outer">
+    <div class="apply-left">
+      <div class="section-header">
+        <div class="section-label">Join Us</div>
+        <h2 class="section-title" style="color:var(--white)">Apply to Yale iGEM</h2>
+      </div>
+      <div class="apply-copy fade-up">
+        <p class="apply-text">Yale iGEM is open to all undergraduates regardless of major or year. We look for students who are curious, collaborative, and eager to take on real research challenges. We recruit across three tracks each year.</p>
+        <div class="apply-tracks">
+          <div class="track-item"><div class="track-dot"></div>Wet Lab — bench science, lab experiments, in-house characterization</div>
+          <div class="track-item"><div class="track-dot"></div>Dry Lab — computational modeling, software, wiki development</div>
+          <div class="track-item"><div class="track-dot"></div>IHP — community education, ethics, human practices</div>
+        </div>
+        <a href="https://docs.google.com/document/d/1oyJyHABWKIcaPbNKHNno0UCh9bnJtaAVUb6iR2uHcjQ/edit?usp=sharing" target="_blank" class="apply-faq">Check out some FAQs →</a>
+        <a href="#" class="btn-apply">Full Application <span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+    <div class="apply-photo-wrap fade-up">
+      <img src="./team-2.png" alt="Yale iGEM team in Paris" class="apply-photo">
+    </div>
+  </div>
+</section>
+
+<!-- NEWS & PHOTOS -->
+<section id="news">
+  <div class="section-header fade-up">
+    <div class="section-label">Updates</div>
+    <h2 class="section-title">News & Photos</h2>
+    <p class="section-desc">Follow our journey from the bench to the iGEM Jamboree and our community outreach events.</p>
+  </div>
+
+  <div class="news-grid fade-up">
+    <div class="news-card featured">
+      <img src="./igem-jamboree.png" alt="Yale iGEM at the Grand Jamboree" style="width:100%;height:100%;object-fit:cover;display:block;min-height:480px;">
+      <div class="news-overlay">
+        <div class="news-date">October 2025</div>
+        <div class="news-headline">Yale iGEM Wins Gold at the Grand Jamboree in Paris</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="./biobridge.png" alt="BioBridge Conference" style="width:100%;height:100%;object-fit:cover;display:block;min-height:240px;">
+      <div class="news-overlay">
+        <div class="news-date">April 2026</div>
+        <div class="news-headline">BioBridge Community Undergraduate Biotech Conference</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="./igem-eiffel-tower.png" alt="Yale iGEM at the Eiffel Tower" style="width:100%;height:100%;object-fit:cover;display:block;min-height:240px;">
+      <div class="news-overlay">
+        <div class="news-date">October 2025</div>
+        <div class="news-headline">Yale iGEM in Front of the Eiffel Tower!</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="./ihp.png" alt="Community Genetics Workshop" style="width:100%;height:100%;object-fit:cover;display:block;min-height:240px;">
+      <div class="news-overlay">
+        <div class="news-date">August 2025</div>
+        <div class="news-headline">Community Genetics Workshop</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="./wet-lab.png" alt="A Look Into the Lab" style="width:100%;height:100%;object-fit:cover;display:block;min-height:240px;">
+      <div class="news-overlay">
+        <div class="news-date">June 2025</div>
+        <div class="news-headline">A Look Into the Lab</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="news-more">
+    <a href="https://www.instagram.com/yaleigemteam" target="_blank" class="link-underline">More on Instagram →</a>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+  <div class="donate-inner">
+    <div class="donate-copy fade-up">
+      <h2 class="donate-headline">Support the Next Generation of Synthetic Biologists</h2>
+      <p class="donate-text">Yale iGEM is funded through grants, university support, and the generosity of individuals who believe in student-led science. Your contribution goes directly toward lab supplies, conference travel, and community education programs.</p>
+      <a href="#" class="btn-donate">Make a Donation →</a>
+    </div>
+    <div class="donate-impact fade-up">
+      <div class="impact-cell">
+        <div class="impact-num">$500</div>
+        <div class="impact-label">Lab Supplies</div>
+        <p class="impact-text">Covers reagents and consumables for one month of wet lab experimentation.</p>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-num">$1,500</div>
+        <div class="impact-label">Travel Fund</div>
+        <p class="impact-text">Sends one student to the iGEM Grand Jamboree to present our research internationally.</p>
+      </div>
+      <div class="impact-cell" style="background:var(--yale-blue-mid);padding:36px 28px;">
+        <div class="impact-num" style="color:var(--white)">$250</div>
+        <div class="impact-label" style="color:rgba(255,255,255,0.55)">Outreach</div>
+        <p class="impact-text" style="color:rgba(255,255,255,0.8)">Funds a hands-on synthetic biology workshop for New Haven K–12 students.</p>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-num">Any</div>
+        <div class="impact-label">Amount</div>
+        <p class="impact-text">Every contribution, however small, makes a meaningful difference to our team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT / FOOTER -->
+<footer id="connect">
+  <div class="connect-grid">
+    <div class="connect-brand">
+      <div class="connect-logo">
+        <div class="connect-logo-mark"><span>Y</span></div>
+        <span class="connect-wordmark">Yale iGEM</span>
+      </div>
+      <p class="connect-tagline">An undergraduate synthetic biology research team at Yale University, competing biannually in the iGEM competition.</p>
+    </div>
+    <div>
+      <div class="connect-col-title">Navigate</div>
+      <ul class="connect-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#team">Meet the Team</a></li>
+        <li><a href="#projects">Past Projects</a></li>
+        <li><a href="#news">News & Photos</a></li>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#apply">Apply</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="connect-col-title">Resources</div>
+      <ul class="connect-links">
+        <li><a href="https://docs.google.com/document/d/1oyJyHABWKIcaPbNKHNno0UCh9bnJtaAVUb6iR2uHcjQ/edit?usp=sharing" target="_blank">FAQ Document</a></li>
+        <li><a href="https://www.igem.org/" target="_blank">Official iGEM Site</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="connect-col-title">Connect</div>
+      <ul class="connect-links">
+        <li>
+          <a href="https://www.instagram.com/yaleigemteam" target="_blank" class="social-link">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            Instagram
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="connect-bottom">
+    <span class="connect-copy">© 2026 Yale iGEM. Yale University, New Haven, CT 06520.</span>
+  </div>
+  <div class="connect-disclaimer">
+    "Yale" and "Yale University" are registered trademarks of Yale University. This website is a student run website and is maintained, hosted, and operated independently of Yale University. The activities on this website are not supervised or endorsed by Yale, and information contained on this website does not necessarily reflect the opinions or official positions of the University.
+  </div>
+</footer>
+
+<script>
+  // Nav scroll shadow
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => entry.target.classList.add('visible'), delay * 120);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.dataset.delay = i % 4;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
