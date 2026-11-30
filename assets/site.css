@@ -831,9 +831,11 @@
     position: relative;
   }
   .tl-entry:last-child { padding-bottom: 0; }
+  /* the rail column is 132px wide and the spine sits on its right edge, so
+     the text is inset to keep clear of the dot that straddles that edge */
   .tl-rail {
     text-align: right;
-    padding-right: 0;
+    padding-right: 22px;
     position: relative;
   }
   .tl-year {
@@ -845,16 +847,38 @@
   .tl-era {
     font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--text-light); font-weight: 500;
+    line-height: 1.5;
     margin-top: 6px;
   }
+  /* centred on the spine: half the dot's width sits either side of the
+     rail column's right edge */
   .tl-dot {
-    position: absolute; right: -49px; top: 6px;
+    position: absolute; right: -5.5px; top: 7px;
     width: 11px; height: 11px; border-radius: 50%;
     background: var(--off-white);
     border: 2px solid var(--yale-blue-mid);
     z-index: 1;
   }
   .tl-entry.highlight .tl-dot { background: var(--yale-blue); border-color: var(--yale-blue); }
+  .tl-entry.current .tl-dot {
+    background: var(--yale-blue-mid);
+    border-color: var(--yale-blue-mid);
+    box-shadow: 0 0 0 4px rgba(40,109,192,0.18);
+  }
+  .tl-status {
+    display: inline-block;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; color: var(--white);
+    background: var(--yale-blue-mid);
+    padding: 3px 10px; border-radius: 2px;
+  }
+  .tl-note {
+    font-size: 13px; line-height: 1.6;
+    color: var(--text-mid); font-weight: 300;
+    font-style: italic;
+    margin-top: 18px; padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
   .tl-card {
     background: var(--white);
     border: 1px solid var(--rule);
@@ -905,7 +929,7 @@
     display: grid; grid-template-columns: 132px 1fr; gap: 0 44px;
     position: relative; padding-top: 4px;
   }
-  .timeline-end .tl-dot { right: -49px; top: 4px; }
+  .timeline-end .tl-dot { right: -5.5px; top: 4px; }
   .timeline-start-note {
     font-size: 13px; color: var(--text-light); font-weight: 300;
     font-style: italic; padding-top: 2px;
@@ -917,7 +941,7 @@
     .teaser.reverse .teaser-media { order: 0; }
     .timeline::before { left: 5px; }
     .tl-entry, .timeline-end { grid-template-columns: 1fr; gap: 14px; }
-    .tl-rail { text-align: left; padding-left: 30px; }
+    .tl-rail { text-align: left; padding-left: 30px; padding-right: 0; }
     .tl-dot, .timeline-end .tl-dot { right: auto; left: 0; top: 8px; }
     .timeline-end { padding-left: 30px; }
   }
